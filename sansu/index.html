@@ -404,10 +404,14 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
 .krow .blk { width: 22px; height: 22px; }
 .krow .kn { font-family: var(--num); font-weight: 800; font-size: 13px; color: var(--muted); margin-left: 6px; }
 .hissan { align-self: center; display: inline-flex; flex-direction: column; font-family: var(--num); font-weight: 800; font-size: clamp(34px, 5vw, 52px); line-height: 1.25; background: var(--slot); padding: 6px 16px; border: 3px solid var(--panel-edge); }
-.hrow, .hlbl { display: grid; grid-template-columns: repeat(4, 1.1em); text-align: center; }
+.hrow, .hlbl { display: grid; grid-template-columns: repeat(var(--hc, 4), 1.1em); text-align: center; }
 .hline { border-top: 4px solid var(--fg); margin: 2px 0; }
 .hans { color: var(--yellow); min-height: 1.25em; }
-.hlbl { font-size: 11px; line-height: 1.2; color: var(--muted); grid-template-columns: repeat(4, calc(1.1em * 52 / 11)); }
+.hlbl { font-size: 11px; line-height: 1.2; color: var(--muted); grid-template-columns: repeat(var(--hc, 4), calc(1.1em * 52 / 11)); }
+.amari { font-size: .45em; align-self: center; }
+.krow.kh { gap: 2px; }
+.krow .person { width: 22px; text-align: center; font-family: var(--num); font-size: 12px; color: var(--yellow); }
+.krow.rest { opacity: .8; }
 .danrow { display: flex; flex-wrap: wrap; gap: 4px; }
 .danrow .dan { font-family: var(--num); font-weight: 800; font-size: 15px; background: var(--slot); border: 2px solid var(--panel-edge); padding: 2px 6px; }
 .danrow .dan.cur { border-color: var(--yellow); color: var(--yellow); }
@@ -645,6 +649,7 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
     <summary><h2>おうちのかたへ（タップで ひらく）</h2></summary>
     <div class="parents-body">
     <p>問題を解くと、主人公が敵に攻撃します。敵はステージごとに「ブロックどろぼう団」「まちがい まほうつかい」「いたずらロボ」と入れかわり（すべてオリジナルのキャラクターです）、1ステージ20問で子分3体（5問ずつ）とボス（16〜20問目）が出てきます。1回で正解すると「クリティカル！」になります。まちがえても主人公はダメージを受けず、敵がからかうだけにしています。ボスをたおすと、★★★以上のアイテムがもらえます。</p>
+    <p>3年生は、わり算（九九を使う）・あまりのあるわり算（答え → あまりの順に入れます）・2けた×1けたのかけ算のひっ算・3けたのたし算とひき算のひっ算・まぜこぜです。わり算の絵は「1人に1こずつ配る」形で、1列が1人分、のこりがあまりになります。</p>
     <p>さくらんぼ計算は「おてつだい レベル」で手助けの量が変わります。レベル1は、さくらんぼのあとの計算を小さな2つの計算（7＋3＝10 → 10＋2＝12、16−8なら 10−8＝2 → 2＋6＝8）に分けて1つずつ答え、10こ入る「はこ」にブロックが移って10のまとまりができる様子も見せます。レベル2は小さな計算だけ、レベル3は答えだけです。3問続けて1回で正解するとレベルが上がり、まちがえると1つ下がります（自分で選ぶこともできます）。「わけかた」のクイズでは「10の ともだち（7は あと いくつで 10）」「10と いくつ（10と4で14・14は10と4）」も練習でき、さくらんぼ計算の土台になります。</p>
     <p>「🍒 さくらんぼ」は、さくらんぼ計算の書き方そのものを練習する問題です（7＋5なら、5の下のさくらんぼに3が入っていて、もう1つのさくらんぼと□の答えを入れます。ひきざんは13を10といくつに分けます）。どの種類も20問ずつ、ランダムに出題し、同じ問題や答え・数が同じ問題が続かないようにしています。</p>
     <p>はじめて開くと、主人公の名前を決める画面が出ます（あとから「✎ なまえを かえる」で変えられます）。きょうだいなど複数人で使うときは「👥 プレイヤー こうたい」で、プレイヤーを最大6人まで作れます。そうび・ずかん・おうちの進み具合は、プレイヤーごとに別々に、正解するたびに自動で保存されます（保存先はこの端末のブラウザです。別の端末やブラウザとは共有されません。ブラウザの履歴・サイトデータを消すと記録も消えます）。</p>
@@ -792,7 +797,13 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
     { mode: 'mix2', label: '2ねん まぜこぜ', series: 'もり', pal: { x: '#3f7d3a', h: '#a6e27f', d: '#1f4a1c' } },
     { mode: 'kuku', tier: 2, label: '九九（くく）', series: 'りゅうのうろこ', pal: { x: '#d6453a', h: '#ffd23f', d: '#7a1f18' } },
     { mode: 'hissan', tier: 2, label: '2けたの けいさん', series: 'しんじゅ', pal: { x: '#f4eef7', h: '#ffffff', d: '#c9a3d6' } },
-    { mode: 'mix2', tier: 2, label: '2ねん まぜこぜ', series: 'ゆうひ', pal: { x: '#ff6a3d', h: '#ffd08a', d: '#8f2a12' } }
+    { mode: 'mix2', tier: 2, label: '2ねん まぜこぜ', series: 'ゆうひ', pal: { x: '#ff6a3d', h: '#ffd08a', d: '#8f2a12' } },
+    { mode: 'wari', label: 'わりざん', series: 'こはく', pal: { x: '#e8a33a', h: '#ffe0a0', d: '#8f5a12' } },
+    { mode: 'kake', label: 'かけざんの ひっさん', series: 'はがね', pal: { x: '#8fa3b8', h: '#e6eef5', d: '#3f4f60' } },
+    { mode: 'mix3', label: '3ねん まぜこぜ・3けた', series: 'ゆめいろ', pal: { x: '#c9a3ff', h: '#ffe0f4', d: '#6a4aa8' } },
+    { mode: 'wari', tier: 2, label: 'わりざん', series: 'あかつき', pal: { x: '#ff7a5a', h: '#ffe066', d: '#8f2a3a' } },
+    { mode: 'kake', tier: 2, label: 'かけざんの ひっさん', series: 'てんくう', pal: { x: '#4fc3f7', h: '#ffffff', d: '#1f5f9e' } },
+    { mode: 'mix3', tier: 2, label: '3ねん まぜこぜ・3けた', series: 'オーロラ', pal: { x: '#5fe0b0', h: '#c9a3ff', d: '#1f6f6a' } }
   ];
   const PIECES = ['ぶき', 'ぼうし', 'ふく', 'ズボン', 'ブーツ', 'たて'];
   GEAR.forEach(g => { g.names = PIECES.map(p => `${g.series}の ${p}`); });
@@ -945,7 +956,7 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
     return pick(ITEMS.filter(it => it.t === tier)).id;
   }
   // もんだいの むずかしさ：1=たしざん10まで 2=ひきざん10まで 3=くりあがり 4=くりさがり
-  const diffOf = q => q.kind === 'kuku' ? 3 : q.kind === 'hissan' ? (q.op === '+' ? ((q.a % 10) + (q.b % 10) >= 10 ? 3 : 2) : ((q.a % 10) < (q.b % 10) ? 4 : 2)) : q.op === '+' ? (q.ans > 10 ? 3 : 1) : (q.a > 10 && q.b > q.a - 10 ? 4 : 2);
+  const diffOf = q => q.kind === 'div' ? 3 : q.kind === 'divR' ? 4 : q.kind === 'mul2' ? ((q.a % 10) * q.b >= 10 ? 4 : 3) : q.kind === 'hissan3' ? (q.op === '+' ? 3 : 4) : q.kind === 'kuku' ? 3 : q.kind === 'hissan' ? (q.op === '+' ? ((q.a % 10) + (q.b % 10) >= 10 ? 3 : 2) : ((q.a % 10) < (q.b % 10) ? 4 : 2)) : q.op === '+' ? (q.ans > 10 ? 3 : 1) : (q.a > 10 && q.b > q.a - 10 ? 4 : 2);
   const DROP = { 1: [100, 0, 0, 0], 2: [65, 35, 0, 0], 3: [0, 55, 40, 5], 4: [0, 20, 55, 25], quiz: [70, 30, 0, 0] };
   const rewardFor = q => roll(DROP[diffOf(q)]);
 
@@ -1012,7 +1023,7 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
   }
 
   /* ---------- しゅじんこう ソラ ---------- */
-  const GK = m => /^kuku/.test(m) ? 'kuku' : (m === 'add2' || m === 'sub2') ? 'hissan' : m; // もんだい → そうびの しゅるい
+  const GK = m => /^kuku/.test(m) ? 'kuku' : (m === 'add2' || m === 'sub2') ? 'hissan' : (m === 'div' || m === 'divR') ? 'wari' : m === 'mul2' ? 'kake' : (m === 'add3' || m === 'sub3') ? 'mix3' : m; // もんだい → そうびの しゅるい
   const tiOf = mode => GEAR.findIndex(g => g.mode === GK(mode));
   const gearTotal = (sv = save) => GEAR.reduce((a, g, ti) => a + gearCount(ti, sv), 0);
   function renderHero(flash) {
@@ -1031,7 +1042,7 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
     return `<div class="gear-row">${GEAR[ti].names.map((nm, j) =>
       `<div class="gslot${j < cnt ? '' : ' locked'}${highlightNext && j === cnt ? ' next' : ''}">${G(ti, j)}<small>${nm}</small></div>`).join('')}</div>`;
   }
-  const RARITY_TEXT = { add10: '★', sub10: '★〜★★', addC: '★★〜★★★★', subC: '★★〜★★★★（レアが でやすい）', mix: 'もんだいに よって ★〜★★★★', cherry: '★★〜★★★★（たしざん と ひきざん）', kuku: '★★〜★★★★', hissan: '★〜★★★★（くりあがり・くりさがりが ある ほど レア）', mix2: 'もんだいに よって ★〜★★★★' };
+  const RARITY_TEXT = { add10: '★', sub10: '★〜★★', addC: '★★〜★★★★', subC: '★★〜★★★★（レアが でやすい）', mix: 'もんだいに よって ★〜★★★★', cherry: '★★〜★★★★（たしざん と ひきざん）', wari: '★★〜★★★★（あまり ありは レアが でやすい）', kake: '★★〜★★★★', mix3: '★★〜★★★★', kuku: '★★〜★★★★', hissan: '★〜★★★★（くりあがり・くりさがりが ある ほど レア）', mix2: 'もんだいに よって ★〜★★★★' };
   function renderGearStrip() {
     let ti = tiOf(st.mode);
     if (gearCount(ti) >= 6) ti = GEAR.findIndex(x => x.mode === GK(st.mode) && x.tier === 2);
@@ -1125,6 +1136,15 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
   function makeQ(mode) {
     if (mode === 'mix') mode = pick(['add10', 'sub10', 'addC', 'subC', 'cherry']);
     if (mode === 'mix2') mode = pick(['kukuAll', 'add2', 'sub2']);
+    if (mode === 'mix3') mode = pick(['div', 'divR', 'mul2', 'add3', 'sub3']);
+    if (mode === 'div') { const b = rnd(2, 9), c = rnd(1, 9); return { a: b * c, b, op: '÷', kind: 'div', type: mode, ans: c, theme: pick(THEMES) }; }
+    if (mode === 'divR') {
+      const b = rnd(2, 9), c = rnd(1, 9), r = rnd(1, b - 1);
+      return { a: b * c + r, b, op: '÷', kind: 'divR', type: mode, ans: c, rem: r, theme: pick(THEMES) };
+    }
+    if (mode === 'mul2') { const a = rnd(12, 98), b = rnd(2, 9); return { a, b, op: '×', kind: 'mul2', type: mode, ans: a * b, theme: pick(THEMES) }; }
+    if (mode === 'add3') { const a = rnd(101, 899), b = rnd(101, 999 - a); return { a, b, op: '+', kind: 'hissan3', type: mode, ans: a + b, theme: pick(THEMES) }; }
+    if (mode === 'sub3') { const a = rnd(201, 999), b = rnd(101, a - 1); return { a, b, op: '-', kind: 'hissan3', type: mode, ans: a - b, theme: pick(THEMES) }; }
     if (/^kuku/.test(mode)) {
       const [lo, hi] = mode === 'kuku25' ? [2, 5] : mode === 'kuku69' ? [6, 9] : [1, 9];
       const a = rnd(lo, hi), b = rnd(1, 9);
@@ -1207,6 +1227,11 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
   }
   function storyHTML(q) {
     const t = q.theme, nm = NAMES[t.kind];
+    if (q.kind === 'div' || q.kind === 'divR') return `<p class="story">${nm}ブロックが <b class="ca">${q.a}</b>こ あるよ。<br><b class="cb">${q.b}</b>にんで おなじ かずずつ わけると、<br>1にん なんこ？${q.kind === 'divR' ? ' あまりは なんこ？' : ''}</p>`;
+    if (q.kind === 'mul2') return `<p class="story">${nm}ブロックが <b class="ca">${q.a}</b>こずつ <b class="cb">${q.b}</b>はこ あるよ。<br>ぜんぶで なんこ？ ひっさんで けいさん しよう。</p>`;
+    if (q.kind === 'hissan3') return q.op === '+'
+      ? `<p class="story">${nm}ブロックが <b class="ca">${q.a}</b>こ と <b class="cb">${q.b}</b>こ。<br>あわせて なんこ？ ひっさんで けいさん しよう。</p>`
+      : `<p class="story">${nm}ブロックが <b class="ca">${q.a}</b>こ。<b class="cb">${q.b}</b>こ つかうと<br>のこりは なんこ？ ひっさんで けいさん しよう。</p>`;
     if (q.kind === 'kuku') return `<p class="story">${nm}ブロックが <b class="ca">${q.a}</b>こずつ <b class="cb">${q.b}</b>れつ あるよ。<br>ぜんぶで なんこ かな？</p>`;
     if (q.kind === 'hissan') return q.op === '+'
       ? `<p class="story">${nm}ブロックが <b class="ca">${q.a}</b>こ と <b class="cb">${q.b}</b>こ。<br>あわせて なんこ？ ひっさんで けいさん しよう。</p>`
@@ -1221,6 +1246,28 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
       let rows = '';
       for (let r = 0; r < q.b; r++) rows += `<div class="krow">${Array.from({ length: q.a }, () => B(t.kind)).join('')}<span class="kn">${q.a}</span></div>`;
       return `<div class="kgrid" aria-hidden="true">${rows}</div>`;
+    }
+    if (q.kind === 'div' || q.kind === 'divR') {
+      if (q.a > 45) return `<p class="note" style="text-align:center">ブロックが おおいので しきで かんがえよう（${q.b}の だんを つかうよ）</p>`;
+      // 1れつに 1にん 1こずつ くばる え：れつの かず＝1にんぶん、のこりが あまり
+      const full = Math.floor(q.a / q.b), rest = q.a % q.b;
+      let rows = '';
+      for (let r = 0; r < full; r++) rows += `<div class="krow">${Array.from({ length: q.b }, () => B(t.kind)).join('')}</div>`;
+      if (rest) rows += `<div class="krow rest">${Array.from({ length: rest }, () => B(t.kind)).join('')}<span class="kn">のこり</span></div>`;
+      return `<div class="kgrid" aria-hidden="true"><div class="krow kh">${Array.from({ length: q.b }, (_, k) => `<span class="person">${k + 1}</span>`).join('')}</div>${rows}</div>`;
+    }
+    if (q.kind === 'mul2' || q.kind === 'hissan3') {
+      const W = 4; // こたえは 3けたまで
+      const d = n => String(n).padStart(W - 1, ' ').split('');
+      const ans = st.solved ? String(q.ans) : st.input;
+      const sym = q.op === '+' ? '＋' : q.op === '×' ? '×' : '−';
+      const lbl = ['', '千の', '百の', '十の', '一の'].slice(-(W - 1));
+      return `<div class="hissan" aria-hidden="true" style="--hc:${W}">
+        <div class="hrow"><span></span>${d(q.a).map(c => `<span>${c.trim()}</span>`).join('')}</div>
+        <div class="hrow"><span>${sym}</span>${d(q.b).map(c => `<span>${c.trim()}</span>`).join('')}</div>
+        <div class="hline"></div>
+        <div class="hrow hans"><span></span>${ans.padStart(W - 1, ' ').slice(-(W - 1)).split('').map(c => `<span>${c.trim()}</span>`).join('')}</div>
+        <div class="hlbl"><span></span>${lbl.map(x => `<span>${x ? x + '<br>くらい' : ''}</span>`).join('')}</div></div>`;
     }
     if (q.kind === 'hissan') {
       const d = n => String(n).padStart(2, ' ').split('');
@@ -1277,6 +1324,43 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
           <li>${N(q.a)}の だんは ${N(q.a)}ずつ ふえるよ。</li>
         </ol>
         <div class="danrow">${row}</div></section>`;
+    }
+    if (q.kind === 'div' || q.kind === 'divR') {
+      const row = Array.from({ length: 9 }, (_, k) => k + 1).map(k => `<span class="dan${k === q.ans ? ' cur' : ''}">${q.b}×${k}＝${k === q.ans && !reveal ? '?' : q.b * k}</span>`).join('');
+      const steps = q.kind === 'div'
+        ? [`${N(q.a)} ÷ ${N(q.b)} は、${N(q.b)}の だんで「${N(q.b)} × □ ＝ ${N(q.a)}」の □を さがすよ。`, `${N(q.b)} × ${H(q.ans)} ＝ ${N(q.a)}`, `こたえ：${H(q.ans)}`]
+        : [`${N(q.b)}の だんで、${N(q.a)}を こえない いちばん 大きい かずを さがすよ。`, `${N(q.b)} × ${H(q.ans)} ＝ ${reveal ? N(q.b * q.ans) : '<span class="hide">?</span>'}`,
+           `のこりは ${N(q.a)} − ${reveal ? N(q.b * q.ans) : '<span class="hide">?</span>'} ＝ ${H(q.rem)}（あまりは ${N(q.b)}より 小さい）`];
+      return `<section class="explain" aria-live="polite"><h2>${reveal ? 'かんがえかた' : 'ヒント'}</h2>
+        <ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol><div class="danrow">${row}</div></section>`;
+    }
+    if (q.kind === 'mul2') {
+      const a1 = q.a % 10, a10 = Math.floor(q.a / 10), p1 = a1 * q.b, c = Math.floor(p1 / 10), p10 = a10 * q.b + c;
+      const steps = [`一の くらい：${N(a1)} × ${N(q.b)} ＝ ${N(p1)}${c ? `　→ ${N(p1 % 10)}を かいて、十の くらいに ${N(c)} くりあがり` : ''}`,
+        `十の くらい：${N(a10)} × ${N(q.b)} ＝ ${N(a10 * q.b)}${c ? `、くりあがりの ${N(c)}を たして ${N(p10)}` : ''}`, `こたえ：${H(q.ans)}`];
+      return `<section class="explain" aria-live="polite"><h2>${reveal ? 'かんがえかた' : 'ヒント'}</h2>
+        <p class="note">かけざんの ひっさんも 一の くらいから けいさん するよ。</p><ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol></section>`;
+    }
+    if (q.kind === 'hissan3') {
+      const dg = (n, k) => Math.floor(n / Math.pow(10, k)) % 10;
+      const names = ['一', '十', '百'];
+      const steps = [];
+      let carry = 0;
+      for (let k = 0; k < 3; k++) {
+        const x = dg(q.a, k) - (q.op === '-' ? carry : 0), y = dg(q.b, k);
+        if (q.op === '+') {
+          const sm = dg(q.a, k) + y + carry, c = sm >= 10 ? 1 : 0;
+          steps.push(`${names[k]}の くらい：${N(dg(q.a, k))} ＋ ${N(y)}${carry ? ` ＋ ${N(1)}` : ''} ＝ ${N(sm)}${c && k < 2 ? `　→ ${N(sm - 10)}を かいて 1 くりあがり` : ''}`);
+          carry = c;
+        } else {
+          const bor = x < y;
+          steps.push(`${names[k]}の くらい：${carry ? `（1 かしたので ${N(x)}）` : ''}${bor ? `${N(x)}から ${N(y)}は ひけないので 1つ 上の くらいから 10 かりて ${N(x + 10)} − ${N(y)} ＝ ${N(x + 10 - y)}` : `${N(x)} − ${N(y)} ＝ ${N(x - y)}`}`);
+          carry = bor ? 1 : 0;
+        }
+      }
+      steps.push(`こたえ：${H(q.ans)}`);
+      return `<section class="explain" aria-live="polite"><h2>${reveal ? 'かんがえかた' : 'ヒント'}</h2>
+        <p class="note">一の くらい → 十の くらい → 百の くらいの じゅんに けいさん するよ。</p><ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol></section>`;
     }
     if (q.kind === 'hissan') {
       const a1 = q.a % 10, b1 = q.b % 10, a10 = Math.floor(q.a / 10), b10 = Math.floor(q.b / 10);
@@ -1573,7 +1657,7 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
       return;
     }
     const q = st.q;
-    const opSym = q.op === '+' ? '＋' : q.op === '×' ? '×' : '−';
+    const opSym = q.op === '+' ? '＋' : q.op === '×' ? '×' : q.op === '÷' ? '÷' : '−';
     const ansBox = st.solved ? `<span class="ans right">${q.ans}</span>`
       : `<span class="ans${st.input ? ' filled' : ''}">${st.input || '&nbsp;'}</span>`;
     let fb = '';
@@ -1599,7 +1683,10 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
       <p class="note" style="text-align:center">${st.solved ? '' : st.steps[st.blank].type === 'berry' ? 'きいろの さくらんぼに はいる かずを いれてね' : st.steps[st.blank].type === 'eq' ? 'きいろの □に はいる かずを いれてね' : 'きいろの □に こたえを いれてね'}</p>` : `
       ${storyHTML(q)}
       ${pictureHTML(q)}
-      <div class="expr" aria-label="${q.a} ${q.op === '+' ? 'たす' : q.op === '×' ? 'かける' : 'ひく'} ${q.b} は？"><span>${q.a}</span><span>${opSym}</span><span>${q.b}</span><span>＝</span>${ansBox}</div>`}
+      <div class="expr" aria-label="${q.a} ${q.op === '+' ? 'たす' : q.op === '×' ? 'かける' : q.op === '÷' ? 'わる' : 'ひく'} ${q.b} は？"><span>${q.a}</span><span>${opSym}</span><span>${q.b}</span><span>＝</span>${q.kind === 'divR'
+        ? `<span class="ans${st.solved ? ' right' : st.blank === 0 ? ' filled' : ''}">${st.solved || st.blank > 0 ? q.ans : (st.input || '&nbsp;')}</span><span class="amari">あまり</span><span class="ans${st.solved ? ' right' : st.blank === 1 ? ' filled' : ''}">${st.solved ? q.rem : st.blank === 1 ? (st.input || '&nbsp;') : '&nbsp;'}</span>`
+        : ansBox}</div>
+      ${q.kind === 'divR' && !st.solved ? `<p class="note" style="text-align:center">${st.blank === 0 ? 'まず こたえ（「あまり」の まえの □）を いれてね' : 'つぎに あまりを いれてね'}</p>` : ''}`}
       ${fb}
       ${st.hint || st.solved ? explainHTML(q, st.solved) : ''}
       </div><div class="acol">
@@ -1657,6 +1744,14 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
       const cherry = st.q.kind === 'cherry';
       const cur = cherry ? st.steps[st.blank] : null;
       st.anim = 0;
+      if (st.q.kind === 'divR' && st.blank === 0) {
+        lockUI.on();
+        if (Number(st.input) === st.q.ans) { st.blank = 1; st.input = ''; }
+        else { st.wrong = true; st.hint = true; st.input = ''; st.fx = 'miss'; }
+        render(); return;
+      }
+      if (st.q.kind === 'divR' ? Number(st.input) !== st.q.rem : false) { st.wrong = true; st.hint = true; st.input = ''; st.fx = 'miss'; render(); return; }
+      if (st.q.kind === 'divR') st.input = String(st.q.ans);
       if (cherry && st.blank < st.steps.length - 1) {
         if (Number(st.input) === cur.ans) { st.blank++; st.input = ''; st.anim = st.blank; }
         else { st.wrong = true; st.hint = st.qLv >= 3; st.input = ''; st.fx = 'miss'; }
@@ -1681,7 +1776,7 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
         if (st.i === TOTAL - 1) { st.bossBonus = roll([0, 0, 70, 30]); st.bossBonusNew = gain(st.bossBonus); }
         renderHero(!!st.newGear);
       } else { st.wrong = true; st.hint = !cherry || st.qLv >= 3; st.input = ''; st.fx = 'miss'; }
-    } else if (st.input.length < 3) st.input = (st.input === '0' ? '' : st.input) + k;
+    } else if (st.input.length < 4) st.input = (st.input === '0' ? '' : st.input) + k;
     render();
   }
   let userMoved = false;
@@ -2443,7 +2538,8 @@ h1 { letter-spacing: .02em; word-break: keep-all; text-wrap: balance; }
   // がくねん（3〜6ねんは じゅんびちゅう）
   const GRADES = {
     1: { first: 'add10', modes: [['add10', 'たしざん 10まで'], ['sub10', 'ひきざん 10まで'], ['addC', 'くりあがり'], ['subC', 'くりさがり'], ['cherry', '🍒 さくらんぼ'], ['mix', 'まぜこぜ']] },
-    2: { first: 'kuku25', modes: [['kuku25', '九九 2〜5の だん'], ['kuku69', '九九 6〜9の だん'], ['kukuAll', '九九 ぜんぶ'], ['add2', '2けたの たしざん'], ['sub2', '2けたの ひきざん'], ['mix2', 'まぜこぜ']] }
+    2: { first: 'kuku25', modes: [['kuku25', '九九 2〜5の だん'], ['kuku69', '九九 6〜9の だん'], ['kukuAll', '九九 ぜんぶ'], ['add2', '2けたの たしざん'], ['sub2', '2けたの ひきざん'], ['mix2', 'まぜこぜ']] },
+    3: { first: 'div', modes: [['div', 'わりざん'], ['divR', 'あまりの ある わりざん'], ['mul2', '2けた × 1けた'], ['add3', '3けたの たしざん'], ['sub3', '3けたの ひきざん'], ['mix3', 'まぜこぜ']] }
   };
   const gradeNow = () => GRADES[save.sansuGrade] ? save.sansuGrade : 1;
   function renderGrade() {

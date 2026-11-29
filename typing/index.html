@@ -353,7 +353,13 @@ input, textarea { -webkit-user-select: text; user-select: text; }
     { mode: 'mix2', label: '2ねん まぜこぜ', series: 'もり', pal: { x: '#3f7d3a', h: '#a6e27f', d: '#1f4a1c' } },
     { mode: 'kuku', tier: 2, label: '九九（くく）', series: 'りゅうのうろこ', pal: { x: '#d6453a', h: '#ffd23f', d: '#7a1f18' } },
     { mode: 'hissan', tier: 2, label: '2けたの けいさん', series: 'しんじゅ', pal: { x: '#f4eef7', h: '#ffffff', d: '#c9a3d6' } },
-    { mode: 'mix2', tier: 2, label: '2ねん まぜこぜ', series: 'ゆうひ', pal: { x: '#ff6a3d', h: '#ffd08a', d: '#8f2a12' } }
+    { mode: 'mix2', tier: 2, label: '2ねん まぜこぜ', series: 'ゆうひ', pal: { x: '#ff6a3d', h: '#ffd08a', d: '#8f2a12' } },
+    { mode: 'wari', label: 'わりざん', series: 'こはく', pal: { x: '#e8a33a', h: '#ffe0a0', d: '#8f5a12' } },
+    { mode: 'kake', label: 'かけざんの ひっさん', series: 'はがね', pal: { x: '#8fa3b8', h: '#e6eef5', d: '#3f4f60' } },
+    { mode: 'mix3', label: '3ねん まぜこぜ・3けた', series: 'ゆめいろ', pal: { x: '#c9a3ff', h: '#ffe0f4', d: '#6a4aa8' } },
+    { mode: 'wari', tier: 2, label: 'わりざん', series: 'あかつき', pal: { x: '#ff7a5a', h: '#ffe066', d: '#8f2a3a' } },
+    { mode: 'kake', tier: 2, label: 'かけざんの ひっさん', series: 'てんくう', pal: { x: '#4fc3f7', h: '#ffffff', d: '#1f5f9e' } },
+    { mode: 'mix3', tier: 2, label: '3ねん まぜこぜ・3けた', series: 'オーロラ', pal: { x: '#5fe0b0', h: '#c9a3ff', d: '#1f6f6a' } }
   ];
   const PIECES = ['ぶき', 'ぼうし', 'ふく', 'ズボン', 'ブーツ', 'たて'];
   GEAR.forEach(g => { g.names = PIECES.map(p => `${g.series}の ${p}`); });
