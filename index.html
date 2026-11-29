@@ -228,7 +228,7 @@ a.game:active { transform: translateY(3px); box-shadow: inset 3px 3px 0 var(--pa
       const head = `<div class="game-top">${icon}<div><h3>${g.title}</h3><span class="tag">${g.tag}</span></div></div><p>${g.text}</p>`;
       if (!g.ready) return `<div class="game soon">${head}<span class="soon-badge">じゅんびちゅう</span></div>`;
       const prog = !sv ? '' : g.id === 'sansu' ? `<span class="prog">${esc(nameOf(sv))}：${sansuProgress(sv)}</span>`
-        : g.id === 'program' ? `<span class="prog">${esc(nameOf(sv))}：ステージ ${Math.min(((sv.prog || {}).lv) || 1, 17)} ／ 17 ・ ★ ${Object.values((sv.prog || {}).stars || {}).reduce((a, b) => a + b, 0)}</span>`
+        : g.id === 'program' ? `<span class="prog">${esc(nameOf(sv))}：ステージ ${Math.min(((sv.prog || {}).lv) || 1, 21)} ／ 21 ・ ★ ${Object.values((sv.prog || {}).stars || {}).reduce((a, b) => a + b, 0)}</span>`
         : g.id === 'kokugo' ? `<span class="prog">${esc(nameOf(sv))}：カタカナ ${Object.keys(sv.kata || {}).filter(k => sv.kata[k] > 0).length} ／ 71 ・ かんじ ${Object.keys(sv.kanji || {}).filter(k => sv.kanji[k] > 0).length} ／ 440</span>`
         : g.id === 'typing' ? `<span class="prog">${esc(nameOf(sv))}：アイス Lv${(sv.typing || {}).ice || 1} ・ フルーツ Lv${(sv.typing || {}).fruit || 1}</span>`
         : g.id === 'hiragana' ? `<span class="prog">${esc(nameOf(sv))}：もじカード ${Object.keys(sv.hira || {}).filter(k => sv.hira[k] > 0).length} ／ 71</span>` : '';
